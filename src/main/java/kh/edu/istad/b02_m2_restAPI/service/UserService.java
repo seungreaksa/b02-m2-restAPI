@@ -1,5 +1,6 @@
 package kh.edu.istad.b02_m2_restAPI.service;
 
+import kh.edu.istad.b02_m2_restAPI.dto.UserCreateRequest;
 import kh.edu.istad.b02_m2_restAPI.dto.UserResponse;
 import kh.edu.istad.b02_m2_restAPI.model.User;
 import org.springframework.data.domain.Page;
@@ -14,6 +15,8 @@ public interface UserService {
     List<UserResponse> getAll();
 
     UserResponse getById(UUID id);
+
+    UserResponse create(UserCreateRequest userCreateRequest);
 
     UserResponse create(User user);
 

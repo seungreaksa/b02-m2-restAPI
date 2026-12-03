@@ -10,14 +10,17 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity
-@Table(name="m2_categories")
+@Entity(name = "ProductCategory")
+@Table(name = "m2_categories")
 public class Category {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
     @Column(nullable = false, length = 30)
     private String name;
+
     @Column(nullable = false)
     private String icon;
 
