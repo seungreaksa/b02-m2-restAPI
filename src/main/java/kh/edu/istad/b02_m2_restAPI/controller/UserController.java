@@ -1,11 +1,12 @@
-
 package kh.edu.istad.b02_m2_restAPI.controller;
 
+import kh.edu.istad.b02_m2_restAPI.dto.UserCreateRequest;
 import kh.edu.istad.b02_m2_restAPI.dto.UserResponse;
-import kh.edu.istad.b02_m2_restAPI.model.User;
+import kh.edu.istad.b02_m2_restAPI.dto.UserUpdateRequest;
 import kh.edu.istad.b02_m2_restAPI.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +20,12 @@ public class UserController {
 
     private final UserService userService;
 
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public UserResponse createUser(@RequestBody UserCreateRequest request) {
+        return userService.create(request);
+    }
+
     @GetMapping
     public List<UserResponse> getAllUsers() {
         return userService.getAll();
@@ -29,9 +36,11 @@ public class UserController {
         return userService.getById(id);
     }
 
-    @PostMapping
-    public UserResponse createUser(@RequestBody User user) {
-        return userService.create(user);
+    @PutMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest request) {
+        return userService.updateById(id, request);
     }
 
     @DeleteMapping("/{id}")
@@ -42,9 +51,8 @@ public class UserController {
 
     @GetMapping("/paging")
     public Page<UserResponse> getAllWithPaging(
-            @RequestParam(required = false, defaultValue = "0") int pageNumber,
-            @RequestParam(required = false, defaultValue = "25") int pageSize
-    ) {
+            @RequestParam(defaultValue = "0") int pageNumber,
+            @RequestParam(defaultValue = "25") int pageSize) {
         return userService.getAllWithPaging(pageNumber, pageSize);
     }
 }

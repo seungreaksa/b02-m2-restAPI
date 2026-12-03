@@ -24,7 +24,7 @@ public class UserInitialization {
 
         User user1 = new User();
         user1.setName("Administrator");
-        user1.setUsername("admin");
+        user1.setUsername("Admin");
         user1.setPassword("qwer");
         user1.setIsActive(true);
 
