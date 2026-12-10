@@ -47,15 +47,18 @@ public class UserServiceImpl implements UserService {
     // Create user using DTO
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
+
         // validate username
-        userRepository.findByUsername(userCreateRequest.username())
-                .ifPresent(user -> {
-                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
-                });
+        if (userRepository.checkUsername(userCreateRequest.username())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+        }
 
         User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
+        user.setIsActive(true);
 
-        return create(user);
+        User savedUser = userRepository.save(user);
+
+        return userMapper.userToUserResponse(savedUser);
     }
 
     // Create user using Entity
@@ -107,10 +110,7 @@ public class UserServiceImpl implements UserService {
     public void deleteById(UUID id) {
 
         if (!userRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "User not found"
-            );
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
         }
 
         userRepository.deleteById(id);
